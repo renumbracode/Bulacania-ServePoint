@@ -1,0 +1,465 @@
+# Bulacania-ServePoint
+### Carinderia Point-of-Sale and Business Management System
+
+## 1. Project Overview
+
+**Bulacania-ServePoint** is a web-based Carinderia Business Management System inspired by the simplicity and functionality of [MyTindahan](https://www.mytindahan.store/).
+
+The system is designed to help carinderia owners manage their daily business operations through a centralized platform. It integrates Point of Sale (POS), inventory management, customer credit (utang) management, daily menu management, Facebook publishing, financial monitoring, and business analytics.
+
+Unlike a traditional retail POS, Bulacania-ServePoint is specifically designed for Filipino carinderias, focusing on prepared dishes, daily food availability, ingredient consumption, customer credit, and social media marketing.
+
+The system should prioritize simplicity, efficiency, usability, and accurate business records.
+
+## 2. Project Objectives
+
+The system aims to:
+
+- Simplify daily sales and transaction recording.
+- Monitor inventory, ingredients, and stock movements.
+- Manage customer credit and payment records.
+- Track daily food preparation and dish availability.
+- Generate daily menus and promotional posters.
+- Publish daily menus directly to a connected Facebook Page.
+- Monitor cash, GCash, expenses, and business finances.
+- Generate comprehensive business reports.
+- Provide centralized management of employees and business operations.
+
+## 3. Technology Stack
+
+Use the following technologies:
+
+| Component | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| UI Framework | Bootstrap 5 |
+| Backend | PHP / CodeIgniter 4 |
+| Database | MySQL / MariaDB |
+| Charts | Chart.js |
+| API | REST API |
+| Facebook Integration | Meta Graph API |
+| PDF Export | Dompdf |
+| Excel Export | PhpSpreadsheet |
+| Icons | Lucide Icons |
+| Architecture | Modular MVC |
+
+Use clean, maintainable, reusable, and well-organized code.
+
+## 4. System Modules
+
+### 4.1 Dashboard / Overview
+
+Provide a centralized overview of business performance.
+
+Features:
+- Today's total sales.
+- Cash sales.
+- GCash sales.
+- Utang transactions.
+- Total outstanding customer balances.
+- Total expenses.
+- Estimated profit.
+- Total transactions.
+- Best-selling dishes.
+- Low-stock notifications.
+- Recent transactions.
+- Daily, weekly, and monthly sales charts.
+
+### 4.2 Point of Sale (POS)
+
+Provide a fast and user-friendly checkout interface.
+
+Features:
+- Product and dish selection.
+- Food categories (Ulam, Rice, Drinks, Snacks, etc.).
+- Shopping cart and quantity adjustment.
+- Dine-in and takeout transactions.
+- Cash, GCash, and Utang payment methods.
+- Split payment support.
+- Automatic change calculation.
+- Receipt generation and printing.
+- Transaction cancellation with authorization.
+- Sales history.
+- Automatic inventory deduction.
+
+The POS should minimize the number of clicks needed to complete a transaction.
+
+### 4.3 Inventory Management
+
+Manage both raw ingredients and ready-to-sell products.
+
+Features:
+- Ingredient management.
+- Product management.
+- Stock-in and stock-out.
+- Batch-based inventory tracking.
+- Supplier management.
+- Purchase recording.
+- Unit of measurement (kg, grams, liters, pieces, etc.).
+- Low-stock alerts.
+- Expiration date monitoring.
+- Inventory adjustment logs.
+- Inventory valuation.
+- Stock movement history.
+
+**Recipe-Based Inventory Deduction:**
+
+Allow administrators to define ingredient quantities for each dish. When a dish is sold, the system should automatically deduct its estimated ingredient consumption.
+
+### 4.4 Utang and Customer Management
+
+Provide a reliable customer credit ledger.
+
+Features:
+- Customer registration.
+- Customer contact information.
+- Credit limit configuration.
+- Recording purchases made on credit.
+- Partial and full payment recording.
+- Automatic outstanding balance calculation.
+- Payment history.
+- Customer transaction history.
+- Outstanding balance monitoring.
+- Customer account statements.
+- Printable or downloadable utang reports.
+
+Maintain a complete transaction history. Never rely solely on manually editable customer balances.
+
+### 4.5 Daily Menu Management
+
+This is one of the system's primary differentiating features.
+
+Allow owners to create and manage daily carinderia menus.
+
+Features:
+- Create daily menus.
+- Select dishes from registered products.
+- Add new dishes.
+- Upload food photographs.
+- Set dish prices.
+- Set available serving quantities.
+- Mark dishes as available or sold out.
+- Schedule future menus.
+- Duplicate previous menus.
+- View menu history.
+- Automatically synchronize availability with food preparation and POS sales.
+
+**Daily Food Preparation Tracker:**
+
+Track the quantity of food prepared, sold, and remaining.
+
+Example:
+
+| Dish | Prepared | Sold | Remaining |
+|---|---:|---:|---:|
+| Chicken Adobo | 30 | 22 | 8 |
+| Pork Menudo | 25 | 25 | 0 |
+| Sinigang | 20 | 12 | 8 |
+
+### 4.6 Facebook Integration and Social Media Marketing
+
+Develop a feature that allows owners to generate and publish daily menu advertisements.
+
+Features:
+- Automatically generate menu posters.
+- Select from reusable poster templates.
+- Automatically display dish names and prices.
+- Generate Facebook captions.
+- Preview posts before publishing.
+- Connect a Facebook Business Page.
+- One-click publishing using Meta Graph API.
+- Schedule posts where supported.
+- Maintain publishing history.
+- Record publishing status and errors.
+
+**Important:** Facebook integration must use the official Meta Graph API with appropriate Page permissions and authorization.
+
+Provide a manual fallback that allows users to download the generated poster and copy the caption when direct publishing is unavailable.
+
+### 4.7 GCash and Cash Management
+
+Monitor cash and electronic wallet transactions.
+
+Features:
+- GCash sales payments.
+- GCash cash-in and cash-out transactions.
+- GCash wallet balance monitoring.
+- Cash-on-hand monitoring.
+- Cash movements.
+- Cash reserves.
+- Service fee recording.
+- Cash reconciliation.
+- Transaction history.
+
+Distinguish GCash payments for food purchases from GCash cash-in and cash-out services.
+
+### 4.8 Expenses and Bills Management
+
+Record business operating expenses.
+
+Features:
+- Daily expense recording.
+- Expense categories.
+- Ingredient purchasing expenses.
+- Electricity bills.
+- Water bills.
+- Rent.
+- Employee wages.
+- Transportation expenses.
+- Miscellaneous expenses.
+- Recurring bills.
+- Expense history.
+- Financial summaries.
+
+### 4.9 Employee Management
+
+Manage authorized system users and employees.
+
+Features:
+- Employee registration.
+- User accounts.
+- Role-based access control.
+- Owner, manager, and cashier roles.
+- Employee activity monitoring.
+- Salary and payout records.
+- Login history.
+
+### 4.10 Reports and Analytics
+
+Generate reports from the system's recorded transactions.
+
+Reports include:
+- Daily sales reports.
+- Weekly sales reports.
+- Monthly sales reports.
+- Sales per dish.
+- Best-selling and least-selling dishes.
+- Inventory reports.
+- Stock movement reports.
+- Customer utang reports.
+- Payment collection reports.
+- GCash reports.
+- Expense reports.
+- Estimated profit reports.
+- Employee activity reports.
+- Voided and refunded transactions.
+
+Support PDF and Excel exports.
+
+### 4.11 Activity Logs and Settings
+
+**Activity Logs:**
+- User login and logout.
+- Sales modifications.
+- Inventory adjustments.
+- Credit and payment records.
+- Voided transactions.
+- System configuration changes.
+
+**Settings:**
+- Store information.
+- Business logo.
+- Store address and contact details.
+- Currency configuration (PHP).
+- Receipt settings.
+- User and role permissions.
+- Facebook Page connection.
+- Backup configuration.
+
+## 5. Proposed Navigation Structure
+
+Organize the sidebar navigation as follows:
+
+1. Overview
+2. Sales
+3. Inventory
+4. Utang
+5. GCash & Cash
+6. Menu Management
+7. Social Media
+8. Expenses & Bills
+9. Employees
+10. Reports
+11. Activity Logs
+12. Settings
+
+Keep the navigation organized and intuitive. Group related functions where necessary.
+
+## 6. Proposed Database Tables
+
+Use MySQL or MariaDB with properly normalized relational tables.
+
+Suggested tables:
+
+| Table | Description |
+|---|---|
+| users | System user accounts |
+| roles | User roles and permissions |
+| customers | Customer information |
+| categories | Product categories |
+| products | Dishes and sellable products |
+| ingredients | Raw ingredients |
+| recipes | Dish recipe information |
+| recipe_items | Ingredients per recipe |
+| inventory | Current inventory records |
+| stock_movements | Inventory movements |
+| suppliers | Supplier records |
+| purchases | Ingredient purchases |
+| purchase_items | Purchased items |
+| daily_menus | Daily menu records |
+| daily_menu_items | Dishes assigned to daily menus |
+| food_preparations | Prepared food quantities |
+| sales | POS transactions |
+| sale_items | Individual sold products |
+| payments | Payment records |
+| customer_ledger | Credit and payment entries |
+| expenses | Business expenses |
+| cash_transactions | Cash movements |
+| gcash_transactions | GCash movements |
+| employees | Employee information |
+| salaries | Employee salary records |
+| facebook_accounts | Connected Facebook Pages |
+| social_posts | Generated and published posts |
+| audit_logs | System activity records |
+
+Implement appropriate primary keys, foreign keys, indexes, timestamps, and database constraints.
+
+## 7. Important Business Logic
+
+The following rules must be implemented consistently:
+
+1. Every completed sale must be recorded in the sales and sale items tables.
+2. Payment methods must be recorded separately from sale details.
+3. Utang transactions must automatically update the customer's outstanding balance through ledger entries.
+4. Partial payments must be supported.
+5. Inventory deductions must occur only after a sale is successfully completed.
+6. Recipe-based inventory deductions must use configured ingredient quantities.
+7. Food preparation quantities must be tracked separately from raw ingredient inventory.
+8. Sold-out dishes must automatically become unavailable in the active daily menu.
+9. Voided transactions must have corresponding audit records and appropriate inventory adjustments.
+10. Financial reports must distinguish gross sales, cost of goods sold, expenses, and estimated net profit.
+11. GCash sales payments must be distinguished from GCash cash-in and cash-out transactions.
+12. Critical financial and inventory operations must use database transactions to prevent inconsistent records.
+
+## 8. UI/UX Design Guidelines
+
+Create a modern, professional, clean, and responsive administrative dashboard.
+
+Design inspiration:
+- MyTindahan's straightforward small-business management experience.
+- Modern SaaS administration dashboards.
+- Simple POS interfaces with clear product cards.
+- Professional financial and inventory dashboards.
+
+Design requirements:
+- Responsive desktop, tablet, and mobile layouts.
+- Clean sidebar navigation.
+- Consistent typography and spacing.
+- Modern cards and tables.
+- Search, filters, and pagination.
+- Clear status badges.
+- Confirmation dialogs for critical actions.
+- Toast notifications for successful and failed operations.
+- Loading indicators and empty states.
+- Accessible forms and validation messages.
+- Consistent colors and reusable UI components.
+
+Avoid unnecessarily complicated layouts and excessive visual elements.
+
+Prioritize ease of use for carinderia owners and cashiers who may not have advanced technical knowledge.
+
+## 9. Development Roadmap
+
+Implement the system incrementally.
+
+**Phase 1 – Core Operations**
+- Authentication and authorization.
+- Dashboard.
+- Product and category management.
+- POS.
+- Payment processing.
+- Sales history.
+
+**Phase 2 – Inventory and Utang**
+- Inventory management.
+- Stock batches.
+- Ingredient management.
+- Recipe-based deduction.
+- Customer management.
+- Credit ledger and payment collection.
+
+**Phase 3 – Daily Menu and Marketing**
+- Daily menu builder.
+- Food preparation tracking.
+- Menu poster generation.
+- Caption generation.
+- Facebook Page connection.
+- One-click publishing.
+
+**Phase 4 – Financial Management**
+- GCash and cash monitoring.
+- Expenses and bills.
+- Employee and salary management.
+- Financial reports.
+
+**Phase 5 – Advanced Features**
+- QR customer menu.
+- Online food reservations.
+- Sold-out synchronization.
+- Advanced analytics.
+- Offline POS and synchronization.
+- Automated backups.
+
+## 10. Instructions for OpenCode
+
+Act as a senior full-stack software engineer, software architect, database designer, and UI/UX developer.
+
+When developing Bulacania-ServePoint, follow these instructions:
+
+1. Study the existing project structure before modifying any files.
+2. Do not unnecessarily overwrite or delete existing working code.
+3. Follow the defined technology stack and project architecture.
+4. Develop features using modular, reusable, and maintainable code.
+5. Implement proper database relationships and validation.
+6. Use secure authentication and role-based authorization.
+7. Validate all user inputs on both frontend and backend.
+8. Use prepared statements or the framework's secure database query mechanisms.
+9. Apply proper error handling and transaction management.
+10. Maintain consistent UI/UX design across all pages.
+11. Ensure all buttons, forms, filters, and actions are functional.
+12. Do not use static or hardcoded sample data as a substitute for actual database integration in completed modules.
+13. Use AJAX or asynchronous requests where appropriate to improve user experience.
+14. Create database migrations or SQL scripts for database changes.
+15. Keep business logic separate from presentation logic.
+16. Add comments only where necessary to explain complex logic.
+17. Test each module before proceeding to the next.
+18. Do not implement all modules in one step. Work phase by phase.
+19. Update project documentation whenever significant functionality is added.
+20. Ask for clarification when a requirement is ambiguous instead of making assumptions about critical business rules.
+
+### Development Workflow
+
+For each requested module:
+
+1. Analyze the requirements.
+2. Identify affected database tables and relationships.
+3. Plan the backend logic and API endpoints.
+4. Develop the frontend interface.
+5. Connect the frontend to the backend.
+6. Implement validation, authorization, and error handling.
+7. Test the complete workflow.
+8. Document the implemented functionality.
+
+**IMPORTANT:** Build a functional business management system, not merely a visual prototype. Every completed feature must have working backend logic, database integration, and appropriate user interactions.
+
+---
+
+## 11. Final Project Vision
+
+Bulacania-ServePoint aims to become a practical and comprehensive business management solution for Filipino carinderias.
+
+Its primary advantage is the integration of traditional carinderia operations with modern digital tools, particularly daily menu management and automated Facebook marketing.
+
+The system should make everyday business activities easier, from recording sales and monitoring ingredients to tracking customer utang and promoting freshly prepared dishes online.
+
+**Build for simplicity. Design for efficiency. Manage the entire carinderia in one platform.**

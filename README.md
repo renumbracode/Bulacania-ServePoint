@@ -1,69 +1,102 @@
-# CodeIgniter 4 Application Starter
+# Bulacania ServePoint
 
-## What is CodeIgniter?
+A CodeIgniter 4-based carinderia (small restaurant) management system.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+---
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## Overview
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+Bulacania ServePoint helps you manage sales, inventory, customers, and reports for your carinderia business. This version includes numerous UI/UX improvements, dark mode support, and operational enhancements.
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+---
 
-## Installation & updates
+## Recent Changes (v2.0)
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+### UI/UX Refresh
+- **Dashboard**: Cleaner metric cards, icon badges, subtle gradient/glass accents, improved spacing/typography, responsive panels/tables with hover states.
+- **Light mode**: Light metric cards and light Quick Links cards.
+- **Dark mode**: Dark versions of all cards, with system preference persisted in `localStorage` key `bsp_theme`.
+- **SIGN IN button**: Burgundy (`#762D32`).
+- **Recent Activity/Activity Logs**: Removed from dashboard overview.
+- **Panel reordering**: Recent Sales left; Top Selling Items, Low Stock Alerts, Quick Links right.
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+### Renaming: Utang → Credit
+- All user-facing text renamed from "Utang" to "Credit" across:
+  - Dashboard summary pills, sidebar navigation
+  - POS payment method button and prompts
+  - Reports labels and chart legends
+  - Sales/receipt payment labels
+  - Customer page titles and messages
+- **Internal identifiers unchanged**: `method: 'utang'`, DB keys, routes, and filenames remain as-is to avoid breaking logic.
 
-## Setup
+### Dark Mode (system-wide)
+- Added `data-theme` / `data-bs-theme` on `<html>`.
+- Preference saved in `localStorage` key `bsp_theme`.
+- System preference fallback if no saved preference.
+- Dark mode toggles in both main and auth layouts.
+- Dark overrides for dashboard, POS, and auth pages.
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+### Walking Cats (2D SVG overlay)
+- 3 small 2D SVG cats walk across the bottom of the screen.
+- Cats appear to walk **forward** (not backward) — fixed flip logic in `app.js`.
+- Each cat has independent speed, size, and direction.
+- Respects `prefers-reduce-motion` (disables animation).
+- Toggle button (bottom-right, 🐾) to turn on/off; preference saved in `localStorage` key `bsp_walking_cats`.
+- Cats use `pointer-events: none` so they never block clicks.
 
-## Important Change with index.php
+### POS Dark-Mode Tweaks
+- Inline styles converted from hardcoded light colors to theme variables (`var(--surface)`, `var(--surface-alt)`, `var(--ink)`, `var(--ink-muted)`, `var(--line)`).
+- Dark-mode hover/active states for category pills, cart, qty controls, payment buttons.
+- Dark overrides for `btn-outline-dark` / `btn-outline-warning`.
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+### Logo Cleanup
+- Removed leftover white background pixels from the served logo PNG (`public/assets/brand/Bulacania Carinderia Logo.png`).
+- Added `?v=2` cache-bust query to `brand_logo_url()` and `brand_mark_url()` in `app/Helpers/app_helper.php`.
+- White outline from CSS `drop-shadow()` preserved; only stray near-zero-alpha ghosts were removed.
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+### Overlapping Card Fix
+- Credit summary card on the customers page rebuilt as `.credit-summary-card` with proper flex layout, spacing, and dark-mode styling to prevent label/icon overlap.
 
-**Please** read the user guide for a better explanation of how CI4 works!
+---
 
-## Repository Management
+## Installation & Setup
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+1. Copy `env` to `.env` and set `app.baseURL`.
+2. Configure your web server to point to the `public/` folder (index.php is inside `public/`).
+3. Run migrations: `php spark migrate`
+4. Seed the database: `php spark db:seed`
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+---
 
-## Server Requirements
+## Available Scripts
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+- `php spark migrate` — run database migrations
+- `php spark db:seed` — seed default data
+- `php spark serve` — start the built-in PHP server
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+---
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+## Browser Compatibility
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+- Works in Chrome, Firefox, Safari, Edge.
+- Dark mode respects `prefers-color-scheme`.
+- Walking cats respect `prefers-reduce-motion`.
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+---
+
+## Project Structure
+
+- `app/` — CodeIgniter 4 application code
+- `public/` — publicly accessible assets (CSS, JS, images)
+- `app/Views/` — PHP view files
+- `app/Controllers/` — request handlers
+- `app/Services/` — business logic
+- `app/Database/` — migrations and seeds
+- `public/assets/css/app.css` — main stylesheet
+- `public/assets/js/app.js` — walking cats and dark-mode init
+
+---
+
+## License
+
+MIT (or whatever license this project uses).
